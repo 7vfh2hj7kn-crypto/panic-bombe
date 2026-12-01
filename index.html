@@ -3,29 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PANIC BOMBE - パニックボンベ</title>
+    <title>PANIC BOMBE - パニックボンベ | 4-Way Arcade Bomb Sorting Game</title>
 
-    <!-- Replace SHARE_SITE_URL and SHARE_CARD_IMAGE_URL below with your deployed game URL and card image URL -->
     <meta name="description" content="4方向ゲートへ爆弾ボンベを弾き分けるハイテンション・アーケード！10個回収で5秒間ミススワイプ無敵、スコアが伸びるほどボンベがワチャワチャ増殖！">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PANIC BOMBE (パニックボンベ)">
     <meta property="og:title" content="PANIC BOMBE - パニックボンベ">
     <meta property="og:description" content="4方向ゲートへ爆弾ボンベを弾き分けるハイテンション・アーケード！10個回収で5秒間ミススワイプ無敵、スコアが伸びるほどボンベがワチャワチャ増殖！">
-    <meta property="og:url" content="https://7vfh2hj7kn-crypto.github.io/panic-bombe/
-">
-    <meta property="og:image" content="https://7vfh2hj7kn-crypto.github.io/panic-bombe/ogp-card.png
-">
+    <meta property="og:url" content="https://7vfh2hj7kn-crypto.github.io/panic-bombe/">
+    <meta property="og:image" content="https://7vfh2hj7kn-crypto.github.io/panic-bombe/ogp-card.png">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PANIC BOMBE - パニックボンベ">
     <meta name="twitter:description" content="4方向ゲートへ爆弾ボンベを弾き分けるハイテンション・アーケード！10個回収で5秒間ミススワイプ無敵、スコアが伸びるほどボンベがワチャワチャ増殖！">
-    <meta name="twitter:image" content="https://7vfh2hj7kn-crypto.github.io/panic-bombe/ogp-card.png
-">
+    <meta name="twitter:image" content="https://7vfh2hj7kn-crypto.github.io/panic-bombe/ogp-card.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,700;0,800;1,800&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Prevent unwanted text selection, scrolling, pull-to-refresh, and callouts on mobile & desktop */
         * {
             box-sizing: border-box;
             user-select: none;
@@ -48,7 +43,6 @@
             font-family: 'Bangers', 'M PLUS Rounded 1c', sans-serif;
             letter-spacing: 0.05em;
         }
-        /* Chunky Western indie-arcade borders & offset shadows */
         .arcade-box {
             border: 3.5px solid #060911;
             box-shadow: 5px 5px 0px #060911;
@@ -65,7 +59,6 @@
             transform: translateY(4px);
             box-shadow: 0 2px 0 #060911, 0 4px 10px rgba(6, 9, 17, 0.2);
         }
-        /* Hazard stripe accent trim */
         .hazard-strip {
             background-image: repeating-linear-gradient(
                 -45deg,
@@ -75,7 +68,6 @@
                 #111827 20px
             );
         }
-        /* Bright comic-arcade sunburst + halftone backdrop */
         .workshop-bg {
             background:
                 radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 243, 176, 0.55) 45%, rgba(125, 211, 252, 0.75) 100%),
@@ -126,7 +118,6 @@
             overflow-wrap: break-word;
             word-break: keep-all;
         }
-        /* Non-intrusive ad slot styling kept separate from active gameplay & CTA tap targets */
         .ad-slot-frame {
             min-height: 54px;
             border: 2.5px dashed #060911;
@@ -156,9 +147,7 @@
     </style>
 </head>
 <body class="bg-amber-100 text-slate-950 flex items-center justify-center">
-    <!-- Mobile-first game container -->
     <div id="gameContainer" class="relative w-full h-full max-w-lg mx-auto bg-amber-50 overflow-hidden shadow-2xl border-x-4 border-slate-950">
-        <!-- Main game canvas -->
         <canvas id="gameCanvas"></canvas>
 
         <!-- Sound mute/unmute toggle -->
@@ -166,14 +155,17 @@
             🔊
         </button>
 
+        <!-- Language toggle (JP / EN) -->
+        <button id="langBtn" type="button" aria-label="Language Toggle" class="arcade-btn absolute top-2.5 right-14 z-30 h-10 px-2.5 rounded-xl bg-white text-slate-950 flex items-center justify-center text-xs font-black tracking-wider cursor-pointer">
+            EN
+        </button>
+
         <!-- Title screen -->
         <div id="titleScreen" class="absolute inset-0 z-20 flex flex-col items-center justify-between p-5 workshop-bg overflow-hidden">
             <div class="sunburst-rays" aria-hidden="true"></div>
 
-            <!-- Top hazard strip -->
             <div class="relative z-10 w-[120%] -mx-6 h-4 hazard-strip border-y-[3px] border-slate-950 shadow-md"></div>
 
-            <!-- Main title & Japanese subtitle -->
             <div class="relative z-10 w-full text-center mt-1 min-w-0">
                 <div class="no-wrap-badge inline-block -rotate-2 px-3 py-1 rounded-lg bg-sky-400 text-slate-950 arcade-box text-[11px] sm:text-xs font-black tracking-wider uppercase mb-2">
                     ★ POP ARCADE 4-WAY SORTING ★
@@ -182,13 +174,12 @@
                     <h1 class="font-display title-stroke font-black text-amber-300">
                         PANIC BOMBE
                     </h1>
-                    <div class="no-wrap-badge mt-2 inline-block px-3.5 py-1 rounded-full bg-[#ff3b5c] border-2 border-slate-950 text-xs sm:text-sm font-black text-white tracking-[0.16em] shadow">
+                    <div id="titleSubBadge" class="no-wrap-badge mt-2 inline-block px-3.5 py-1 rounded-full bg-[#ff3b5c] border-2 border-slate-950 text-xs sm:text-sm font-black text-white tracking-[0.16em] shadow">
                         パニックボンベ
                     </div>
                 </div>
             </div>
 
-            <!-- Three high-visibility bombe color badges (RED / BLUE / HAZARD YELLOW) -->
             <div class="relative z-10 w-full flex items-center justify-center gap-2.5 sm:gap-3.5 my-1 min-w-0">
                 <div class="animate-float-slow arcade-box flex-1 max-w-[114px] min-w-0 rounded-2xl bg-gradient-to-b from-rose-400 via-[#ff3b5c] to-rose-700 p-2 sm:p-2.5 flex flex-col items-center" style="animation-delay: 0s;">
                     <span class="w-6 h-2 rounded-t bg-white border-2 border-slate-950 -mt-3 mb-1"></span>
@@ -207,20 +198,18 @@
                 </div>
             </div>
 
-            <!-- Zero-paragraph visual rule pills -->
             <div class="relative z-10 w-full grid grid-cols-3 gap-1 sm:gap-2 text-center font-black min-w-0">
-                <div class="rule-chip arcade-box rounded-xl bg-white/95 py-2 px-1 text-slate-950 min-w-0 flex items-center justify-center">
+                <div id="rule1Text" class="rule-chip arcade-box rounded-xl bg-white/95 py-2 px-1 text-slate-950 min-w-0 flex items-center justify-center">
                     👆 4方向へ弾く
                 </div>
-                <div class="rule-chip arcade-box rounded-xl bg-sky-200/95 py-2 px-1 text-slate-950 min-w-0 flex items-center justify-center">
+                <div id="rule2Text" class="rule-chip arcade-box rounded-xl bg-sky-200/95 py-2 px-1 text-slate-950 min-w-0 flex items-center justify-center">
                     📦 10個で5秒無敵
                 </div>
-                <div class="rule-chip arcade-box rounded-xl bg-rose-200/95 py-2 px-1 text-slate-950 min-w-0 flex items-center justify-center">
+                <div id="rule3Text" class="rule-chip arcade-box rounded-xl bg-rose-200/95 py-2 px-1 text-slate-950 min-w-0 flex items-center justify-center">
                     💣 時間切れ即爆発
                 </div>
             </div>
 
-            <!-- High score & START CTA -->
             <div class="relative z-10 w-full flex flex-col items-center gap-2.5 mb-1 min-w-0">
                 <div class="no-wrap-badge arcade-box px-4 py-1.5 rounded-xl bg-white text-xs sm:text-sm font-black tracking-wider text-slate-950">
                     🏆 HIGH SCORE: <span id="highScoreDisplay" class="text-[#ff3b5c]">0</span>
@@ -229,7 +218,7 @@
                 <button id="startBtn" type="button" class="no-wrap-badge arcade-btn w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-[#ffd60a] via-amber-300 to-[#ff3b5c] text-slate-950 font-display text-[clamp(2rem,8.5vw,2.85rem)] leading-none font-black tracking-wider cursor-pointer">
                     START
                 </button>
-                <!-- Below-title ad slot placeholder (separated from START so accidental taps are avoided) -->
+
                 <div id="titleAdSlot" data-ad-slot="title-bottom" class="ad-slot-frame w-full rounded-xl px-2 py-1.5 mt-1 flex items-center justify-center gap-2 text-[10px] sm:text-[11px] font-extrabold text-slate-600 min-w-0">
                     <!-- admax -->
 <div class="admax-ads" data-admax-id="18454b899401fc4e011f6e08847c4d1f" style="display:inline-block;"></div>
@@ -239,7 +228,6 @@
                 </div>
             </div>
 
-            <!-- Bottom hazard strip -->
             <div class="relative z-10 w-[120%] -mx-6 h-4 hazard-strip border-y-[3px] border-slate-950"></div>
         </div>
 
@@ -255,7 +243,7 @@
             <div class="arcade-box w-full max-w-sm rounded-3xl bg-white p-5 sm:p-6 text-center min-w-0">
                 <div class="text-4xl sm:text-5xl leading-none mb-1" aria-hidden="true">💥</div>
                 <h2 class="no-wrap-badge font-display text-[clamp(2.1rem,8.5vw,2.85rem)] leading-none font-black text-[#ffd60a]" style="-webkit-text-stroke: 2.5px #060911; text-shadow: 3px 3px 0px #ff3b5c, 5px 5px 0px #060911;">GAME OVER</h2>
-                <p id="gameOverReason" class="fluid-reason mt-2 font-extrabold text-[#ff3b5c]">爆弾が限界突破して大爆発！</p>
+                <p id="gameOverReason" class="fluid-reason mt-2 font-extrabold text-[#ff3b5c]">導火線が燃え尽きて大爆発！</p>
 
                 <div class="my-4 sm:my-5 rounded-2xl bg-amber-50 border-[3px] border-slate-950 p-3.5 sm:p-4 relative min-w-0">
                     <div id="newHighBadge" class="no-wrap-badge hidden absolute -top-3.5 right-3 px-2.5 py-0.5 rounded-lg bg-[#ffd60a] text-slate-950 text-[10px] sm:text-xs font-black border-2 border-slate-950 shadow">
@@ -279,12 +267,11 @@
                 </div>
 
                 <div class="flex flex-col gap-2.5 min-w-0">
-                    <!-- Unmistakable X share button with X badge and clear POST TO X / Xでシェア label -->
                     <button id="shareXBtn" type="button" class="arcade-btn w-full py-3 px-3.5 rounded-2xl bg-[#0095ff] text-white font-black tracking-wider cursor-pointer flex items-center justify-center gap-2.5 min-w-0">
                         <span class="w-7 h-7 rounded-lg bg-slate-950 text-[#ffd60a] border-2 border-white flex items-center justify-center text-sm font-black shrink-0" aria-hidden="true">𝕏</span>
                         <span class="flex flex-col items-start leading-snug text-left min-w-0">
-                            <span class="no-wrap-badge text-sm sm:text-[15px] font-black tracking-wide text-white">POST TO X / Xでシェア</span>
-                            <span class="no-wrap-badge text-[10px] font-extrabold text-amber-200">スコアをX投稿して自慢する</span>
+                            <span id="shareXMainText" class="no-wrap-badge text-sm sm:text-[15px] font-black tracking-wide text-white">POST TO X / Xでシェア</span>
+                            <span id="shareXSubText" class="no-wrap-badge text-[10px] font-extrabold text-amber-200">スコアをX投稿して自慢する</span>
                         </span>
                     </button>
                     <div id="shareFeedback" class="fluid-reason hidden rounded-xl bg-amber-100 border-2 border-slate-950 px-3 py-1.5 font-black text-slate-950"></div>
@@ -295,7 +282,7 @@
                         TITLE
                     </button>
                 </div>
-                <!-- Below-Game-Over-buttons ad slot placeholder (spaced below TITLE button to avoid mis-taps) -->
+
                 <div id="gameoverAdSlot" data-ad-slot="gameover-bottom" class="ad-slot-frame w-full rounded-xl px-2 py-1.5 mt-3.5 flex items-center justify-center gap-2 text-[10px] sm:text-[11px] font-extrabold text-slate-600 min-w-0">
                     <!-- admax -->
 <div class="admax-ads" data-admax-id="2c638b6abb9fdf6bc237afd5ef33f13d" style="display:inline-block;"></div>
@@ -308,9 +295,6 @@
     </div>
 
     <script>
-        /**
-         * Procedural Web Audio API sound effects engine (zero external audio files, safe fallback).
-         */
         class ArcadeAudio {
             constructor() {
                 this.ctx = null;
@@ -329,9 +313,7 @@
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume();
                     }
-                } catch (_) {
-                    // Continue safely if Web Audio is unavailable.
-                }
+                } catch (_) {}
             }
 
             toggleMute() {
@@ -539,7 +521,6 @@
             }
         }
 
-        // High-visibility color palette (Red / Blue / Hazard Yellow)
         const PALETTE = {
             red: {
                 key: 'red',
@@ -568,11 +549,47 @@
         };
         const COLOR_KEYS = ['red', 'blue', 'yellow'];
         const HIGH_SCORE_STORAGE_KEY = 'panic_bombe_high_score_v5';
+        const LANG_STORAGE_KEY = 'panic_bombe_lang_v1';
         const SHIELD_DURATION = 5.0;
-        // Replace with your deployed game URL when opening from non-HTTP origins
-        const CONFIGURED_SHARE_URL = 'https://example.com/panic-bombe/';
+        const CONFIGURED_SHARE_URL = 'https://7vfh2hj7kn-crypto.github.io/panic-bombe/';
 
-        // DOM references
+        const I18N = {
+            ja: {
+                btnLabel: 'EN',
+                subTitle: 'パニックボンベ',
+                rule1: '👆 4方向へ弾く',
+                rule2: '📦 10個で5秒無敵',
+                rule3: '💣 時間切れ即爆発',
+                shareMain: 'POST TO X / Xでシェア',
+                shareSub: 'スコアをX投稿して自慢する',
+                shareOpened: 'Xの投稿画面を開きました！',
+                shareCopied: 'ポップアップがブロックされたため、投稿文とURLをコピーしました！',
+                shareFallback: (txt) => `投稿文: ${txt}`,
+                sharePost: (s, hi, del, bat) =>
+                    `PANIC BOMBE (パニックボンベ) で ${s} 点獲得！(BEST: ${hi} / 納品: ${del} / 10個回収: ${bat}) 💥💣 #PANICBOMBE`,
+                reasonFuse: '導火線が燃え尽きて大爆発！',
+                reasonWrong: (actual, expected, dir) => `ゲート色違い！${actual} ボンベが ${expected} (${dir}) に衝突！`,
+                guardPopup: 'GUARD! 弾き返し!'
+            },
+            en: {
+                btnLabel: 'JP',
+                subTitle: '4-WAY BOMB SORTER',
+                rule1: '👆 FLICK 4 WAYS',
+                rule2: '📦 10 = 5s SHIELD',
+                rule3: '💣 ZERO TIME = BOOM',
+                shareMain: 'POST TO X',
+                shareSub: 'Brag your score on X!',
+                shareOpened: 'Opened X post composer!',
+                shareCopied: 'Popup blocked — copied score text & URL!',
+                shareFallback: (txt) => `Post text: ${txt}`,
+                sharePost: (s, hi, del, bat) =>
+                    `I scored ${s} pts in PANIC BOMBE! (BEST: ${hi} / Sorted: ${del} / 10-Sets: ${bat}) 💥💣 #PANICBOMBE #indiegame`,
+                reasonFuse: 'FUSE OVERHEAT! Unsorted bombe detonated!',
+                reasonWrong: (actual, expected, dir) => `WRONG GATE! ${actual} BOMBE hit ${expected} (${dir})!`,
+                guardPopup: 'GUARD! DEFLECTED!'
+            }
+        };
+
         const gameContainer = document.getElementById('gameContainer');
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
@@ -580,6 +597,7 @@
         const gameOverScreen = document.getElementById('gameOverScreen');
         const shuffleBanner = document.getElementById('shuffleBanner');
         const muteBtn = document.getElementById('muteBtn');
+        const langBtn = document.getElementById('langBtn');
         const startBtn = document.getElementById('startBtn');
         const shareXBtn = document.getElementById('shareXBtn');
         const shareFeedback = document.getElementById('shareFeedback');
@@ -588,10 +606,21 @@
 
         const audio = new ArcadeAudio();
 
-        // Game state variables
+        function detectInitialLang() {
+            try {
+                const saved = localStorage.getItem(LANG_STORAGE_KEY);
+                if (saved === 'ja' || saved === 'en') return saved;
+            } catch (_) {}
+            const navLang = (navigator.language || '').toLowerCase();
+            return navLang.startsWith('ja') ? 'ja' : 'en';
+        }
+
+        let currentLang = detectInitialLang();
+        let lastGameOverMeta = { type: 'fuse' };
+
         let viewWidth = 390;
         let viewHeight = 760;
-        let gameState = 'TITLE'; // 'TITLE' | 'PLAYING' | 'DETONATING' | 'GAMEOVER'
+        let gameState = 'TITLE';
         let score = 0;
         let highScore = loadHighScore();
         let deliveredCount = 0;
@@ -601,23 +630,19 @@
         let gameOverDelayTimer = null;
         let isRetryAdPending = false;
 
-        // 5-second Wrong-Swipe Shield state after collecting a 10-bombe batch
         let wrongSwipeShieldTimer = 0;
         let shieldPulseFlash = 0;
 
-        // Spawn & gate shuffle timers
         let spawnTimer = 0;
         let shuffleTimer = 0;
         const shuffleInterval = 8.5;
         let shuffleTelegraphed = false;
         let gateShuffleFlash = 0;
 
-        // Screen shake & detonation flash
         let shakeDuration = 0;
         let shakeMagnitude = 0;
         let flashAlpha = 0;
 
-        // Four-way directional sorting gates (UP, DOWN, LEFT, RIGHT)
         const gates = {
             up:    { dir: 'up',    arrow: '▲', label: 'UP',    colorKey: 'red',    count: 0, collectFlash: 0 },
             down:  { dir: 'down',  arrow: '▼', label: 'DOWN',  colorKey: 'blue',   count: 0, collectFlash: 0 },
@@ -625,13 +650,44 @@
             right: { dir: 'right', arrow: '▶', label: 'RIGHT', colorKey: 'red',    count: 0, collectFlash: 0 }
         };
 
-        // Active entities
         let bombes = [];
         let particles = [];
         let popups = [];
-
-        // Multi-pointer tracking
         const pointers = new Map();
+
+        function applyLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'ja';
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+            } catch (_) {}
+
+            const t = I18N[currentLang];
+            document.documentElement.lang = currentLang;
+            if (langBtn) langBtn.textContent = t.btnLabel;
+
+            const subEl = document.getElementById('titleSubBadge');
+            const r1 = document.getElementById('rule1Text');
+            const r2 = document.getElementById('rule2Text');
+            const r3 = document.getElementById('rule3Text');
+            const sMain = document.getElementById('shareXMainText');
+            const sSub = document.getElementById('shareXSubText');
+
+            if (subEl) subEl.textContent = t.subTitle;
+            if (r1) r1.textContent = t.rule1;
+            if (r2) r2.textContent = t.rule2;
+            if (r3) r3.textContent = t.rule3;
+            if (sMain) sMain.textContent = t.shareMain;
+            if (sSub) sSub.textContent = t.shareSub;
+
+            if (gameState === 'GAMEOVER') {
+                const reasonEl = document.getElementById('gameOverReason');
+                if (reasonEl) {
+                    reasonEl.textContent = lastGameOverMeta.type === 'wrong'
+                        ? t.reasonWrong(lastGameOverMeta.actual, lastGameOverMeta.expected, lastGameOverMeta.dir)
+                        : t.reasonFuse;
+                }
+            }
+        }
 
         function loadHighScore() {
             try {
@@ -688,8 +744,14 @@
         }
 
         function shareScoreOnX() {
+            const t = I18N[currentLang];
             const shareUrl = getSharePageUrl();
-            const postText = `PANIC BOMBE (パニックボンベ) で ${score.toLocaleString()} 点獲得！(BEST: ${highScore.toLocaleString()} / 納品: ${deliveredCount} / 10個回収: ${batchCount}) 💥💣`;
+            const postText = t.sharePost(
+                score.toLocaleString(),
+                highScore.toLocaleString(),
+                deliveredCount,
+                batchCount
+            );
             const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(postText)}&url=${encodeURIComponent(shareUrl)}`;
 
             let openedWindow = null;
@@ -700,16 +762,16 @@
             }
 
             if (openedWindow) {
-                setShareFeedback('Xの投稿画面を開きました！');
+                setShareFeedback(t.shareOpened);
                 return;
             }
 
             const fullShareText = `${postText} ${shareUrl}`;
             const copied = copyTextFallback(fullShareText);
             if (copied) {
-                setShareFeedback('ポップアップがブロックされたため、投稿文とURLをコピーしました！');
+                setShareFeedback(t.shareCopied);
             } else {
-                setShareFeedback(`投稿文: ${fullShareText}`);
+                setShareFeedback(t.shareFallback(fullShareText));
             }
         }
 
@@ -720,11 +782,6 @@
             }
         }
 
-        /**
-         * Extensible Game Over -> Retry ad hook.
-         * Wire AdSense H5 Placement API (e.g., adBreak / adConfig) or custom ad tags here
-         * once approved; falls back safely to immediate startGame() if no SDK is present.
-         */
         function showRetryAdThenStart(triggerSource = 'retry') {
             if (isRetryAdPending) return;
             isRetryAdPending = true;
@@ -739,29 +796,15 @@
                     window.adBreak({
                         type: 'next',
                         name: `retry_${triggerSource}`,
-                        beforeAd: () => {
-                            // Pause audio/timers if needed before ad opens
-                        },
-                        afterAd: () => {
-                            // Restore audio/timers after ad closes
-                        },
-                        adBreakDone: () => {
-                            resumeGame();
-                        }
+                        adBreakDone: () => resumeGame()
                     });
                     return;
                 }
-            } catch (_) {
-                // Fall back cleanly if ad network call errors or is blocked
-            }
+            } catch (_) {}
 
             resumeGame();
         }
 
-        /**
-         * Score-driven swarm scaling:
-         * Starts calm and gradually raises max concurrent bombes, spawn cadence, and scurrying speed.
-         */
         function getSwarmConfig() {
             const tier = Math.floor(score / 1800);
             const maxConcurrent = Math.min(34, 8 + tier * 4);
@@ -853,7 +896,6 @@
 
             gameState = 'PLAYING';
 
-            // Start with 3 bombes for a slightly livelier opening wave
             spawnBombe(true);
             spawnBombe(true);
             spawnBombe(true);
@@ -979,7 +1021,6 @@
             }
         }
 
-        // Circle-vs-circle separation & elastic impulse so bombes don't overlap
         function separateBombes() {
             const count = bombes.length;
             const minGap = 7;
@@ -1138,7 +1179,7 @@
             bombes.push(bombe);
             audio.playDeflect();
             spawnParticles(bombe.x, bombe.y, '#38bdf8', 16, 1.15);
-            addPopup(bombe.x, bombe.y - 10, 'GUARD! 弾き返し!', '#38bdf8', 21);
+            addPopup(bombe.x, bombe.y - 10, I18N[currentLang].guardPopup, '#38bdf8', 21);
         }
 
         function processDelivery(bombe, dir) {
@@ -1181,10 +1222,16 @@
             } else {
                 const expectedLabel = PALETTE[gate.colorKey].label;
                 const actualLabel = PALETTE[bombe.colorKey].label;
+                lastGameOverMeta = {
+                    type: 'wrong',
+                    actual: actualLabel,
+                    expected: expectedLabel,
+                    dir: gate.label
+                };
                 triggerDetonation(
                     bombe.x,
                     bombe.y,
-                    `WRONG GATE! ${actualLabel} BOMBE hit ${expectedLabel} (${gate.label})`
+                    I18N[currentLang].reasonWrong(actualLabel, expectedLabel, gate.label)
                 );
             }
         }
@@ -1359,7 +1406,8 @@
                 b.wigglePhase += dt * wiggleRate;
 
                 if (b.fuse <= 0) {
-                    triggerDetonation(b.x, b.y, 'FUSE OVERHEAT! Unsorted bombe detonated!');
+                    lastGameOverMeta = { type: 'fuse' };
+                    triggerDetonation(b.x, b.y, I18N[currentLang].reasonFuse);
                     return;
                 }
 
@@ -1774,7 +1822,6 @@
             ctx.fillStyle = 'rgba(6, 9, 17, 0.72)';
             ctx.fill();
 
-            // Valve neck and cap
             ctx.fillStyle = '#cbd5e1';
             ctx.strokeStyle = '#060911';
             ctx.lineWidth = 3;
@@ -1787,7 +1834,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Metallic cylinder body
             const grad = ctx.createLinearGradient(bodyX, 0, bodyX + bodyW, 0);
             grad.addColorStop(0, col.dark);
             grad.addColorStop(0.28, col.main);
@@ -1806,7 +1852,6 @@
             ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
             ctx.fill();
 
-            // Pressure ring gauge
             const gaugeX = 0;
             const gaugeY = bodyY + r * 0.42;
             const gaugeR = r * 0.24;
@@ -1825,7 +1870,6 @@
             ctx.lineCap = 'round';
             ctx.stroke();
 
-            // Upright expressive face
             ctx.save();
             ctx.rotate(-b.tilt);
             const faceY = bodyY + r * 1.18;
@@ -2041,9 +2085,16 @@
             muteBtn.textContent = isMuted ? '🔇' : '🔊';
         });
 
+        langBtn.addEventListener('click', () => {
+            audio.ensureContext();
+            audio.playButtonClick('default');
+            applyLanguage(currentLang === 'ja' ? 'en' : 'ja');
+        });
+
         window.addEventListener('resize', resizeCanvas);
 
         window.onload = function () {
+            applyLanguage(currentLang);
             syncScoreUI();
             resizeCanvas();
             if (rafId !== null) {
