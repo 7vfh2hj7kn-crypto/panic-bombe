@@ -663,7 +663,10 @@
 
             const t = I18N[currentLang];
             document.documentElement.lang = currentLang;
-            if (langBtn) langBtn.textContent = t.btnLabel;
+            if (langBtn) {
+                langBtn.textContent = t.btnLabel;
+                langBtn.classList.toggle('hidden', gameState !== 'TITLE');
+            }
 
             const subEl = document.getElementById('titleSubBadge');
             const r1 = document.getElementById('rule1Text');
@@ -861,6 +864,7 @@
                 clearTimeout(gameOverDelayTimer);
                 gameOverDelayTimer = null;
             }
+            if (langBtn) langBtn.classList.add('hidden');
             audio.ensureContext();
             resizeCanvas();
 
@@ -908,6 +912,7 @@
                 gameOverDelayTimer = null;
             }
             gameState = 'TITLE';
+            if (langBtn) langBtn.classList.remove('hidden');
             wrongSwipeShieldTimer = 0;
             shieldPulseFlash = 0;
             bombes = [];
@@ -1103,6 +1108,7 @@
         function triggerDetonation(x, y, reasonMessage) {
             if (gameState !== 'PLAYING') return;
             gameState = 'DETONATING';
+            if (langBtn) langBtn.classList.add('hidden');
             wrongSwipeShieldTimer = 0;
             shuffleBanner.classList.add('hidden');
             pointers.clear();
